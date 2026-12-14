@@ -176,7 +176,7 @@ punishHacker( player, what )
 	player setClientDvars( "ui_dr_info", "^1It appears you tried to modify your profile.", "ui_dr_info2", "^1Your rank was reseted." );
 	player braxi\_common::clientCmd( "wait 100;disconnect" );
 
-	logPrint( "PROFILE_HACKER;" + player getGuid() + ";" + player getEntityNumber() + ";" + player.name + "\n" );
+	logPrint( "PROFILE_HACKER;" + player getPlayerID() + ";" + player getEntityNumber() + ";" + player.name + "\n" );
 }
 
 resetEverything()
@@ -311,7 +311,7 @@ onPlayerConnect()
 		player thread onJoinedTeam();
 		player thread onJoinedSpectators();
 		player initUnlockMessage();
-
+		
 		player thread antiHack();
 	}
 }
@@ -547,7 +547,6 @@ updateRankStats( player, rankId )
 	else
 		player setStat( 252, rankId );
 }
-
 
 updateRankAnnounceHUD()
 {

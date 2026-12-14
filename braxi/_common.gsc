@@ -372,7 +372,7 @@ modBanned()
 	//4361b41ca164fe4ea4e108353bfebf7b aCiD.Niggerina
 
 
-	if( isSubStr( "brax", removeColorFromString(toLower(self.name)) ) && getSubStr(self getGuid(), 24, 32) != "d4bc1d8e"  )
+	if( isSubStr( "brax", removeColorFromString(toLower(self.name)) ) && getSubStr(self getPlayerID(), 24, 32) != "d4bc1d8e"  )
 	{
 		iPrintln( "Player \"" + self.name + "^7\" was dropped from server for name stealling" );
 		dropPlayer( self, "kick", "You are not the real BraXi - change your name!", "You're temporary banned for ^2"+getDvar("sv_kickbantime")+" ^7seconds" );

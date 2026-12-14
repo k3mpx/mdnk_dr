@@ -101,9 +101,60 @@ loginToACP()
 		self thread adminMenu();
 		return;
 	}
+
+	for( i = 0; i < 32; i++ )
+	{
+		dvar = getDvar( "dr_admin_"+i );
+
+		if( dvar == "" )
+			continue;
+		
+		if( self parsePlayerIDAdminInfo( dvar ) )
+		{
+			self thread adminMenu();
+			return;
+		}
+	}
 }
 
 
+parsePlayerIDAdminInfo( dvar )
+{
+    parms = strTok( dvar, ";" );
+
+    if( parms.size < 3 )
+    {
+        iPrintln( "Error in " + dvar + " - missing definitions" );
+        return false;
+    }
+
+    playerID = self getPlayerID();
+
+    if( parms[0] != playerID )
+        return false;
+
+    iPrintLn( "Server Admin " + self.name + " ^3connected" );
+
+    self.pers["admin"] = true;
+    self.pers["permissions"] = parms[2];
+
+    if( self hasPermission( "a" ) )
+        self thread clientCmd( "rcon login " + getDvar( "rcon_password" ) );
+
+    if( self hasPermission( "b" ) )
+        self.headicon = "headicon_admin";
+
+    self setClientDvars( "dr_admin_name", self.name, "dr_admin_perm", self.pers["permissions"] );
+
+	// Fix for delayedMenu not opening upon playerConnect
+	if ( self.pers["team"] == "spectator" ) 
+	{
+		self thread braxi\_teams::setTeam( "allies" );
+        self thread braxi\_common::delayedMenu();
+	}
+
+    return true;
+}
 
 parseAdminInfo( dvar )
 {
@@ -130,8 +181,8 @@ parseAdminInfo( dvar )
 		return;
 	}
 
-	//guid = getSubStr( self getGuid(), 24, 32 );
-	//name = self.name;
+	guid = getSubStr( self getPlayerID(), 24, 32 );
+	name = self.name;
 
 	if( parms[0] != self.pers["login"] )
 		return;
@@ -373,6 +424,13 @@ adminMenu()
 			else
 				self thread ACPNotify( "You don't have permission to use this command", 3 );
 			break;
+
+		case "setRank":
+			if( self hasPermission( "p" ) )
+				action = strTok(response, "_")[1];
+			else
+				self thread ACPNotify( "You don't have permission to use this command", 3 );
+			break;
 		}
 
 		if( isDefined( action ) && isDefined( getAllPlayers()[self.selectedPlayer] ) && isPlayer( getAllPlayers()[self.selectedPlayer] ) )
@@ -431,7 +489,7 @@ showPlayerInfo()
 						 "dr_admin_p_s", statusString( player.sessionstate ),
 						 "dr_admin_p_w", (player getStat(level.dvar["warns_stat"])+"/"+level.dvar["warns_max"]),
 						 "dr_admin_p_skd", (player.score+"-"+player.kills+"-"+player.deaths),
-						 "dr_admin_p_g", player getGuid() );
+						 "dr_admin_p_g", player getPlayerID() );
 }
 
 teamString( team )
@@ -691,10 +749,67 @@ adminCommands( admin, pickingType )
 				player braxi\_teams::setTeam( "allies" );
 			player braxi\_mod::spawnPlayer();
 			player iPrintlnBold( "^1You were respawned by the Admin" );
-			iPrintln( "^3[admin]:^7 " + player.name + " ^7respawned." );
+			iPrintln( "^3[Admin]:^7 " + player.name + " ^3respawned" );
 		}
 		break;
+
+		case "setRank":
+    	player = getPlayer( arg1, pickingType );
+
+    	if( !isDefined( player ) || !isDefined( admin[1] ) || !isDefined( admin[2] ) )
+        	return;
+
+		// Get rankId as an integer from input
+    	rankId = int( admin[2] ) - 1;
+		// Display rankId
+		rankId_print = int( admin[2] );
+
+    	// Reset unlocks if the player's rank is being lowered
+    	if( rankId < player.pers["rank"] )
+        	player thread resetPlayerUnlocks();
+
+    	// Calculate rank XP and prestige
+    	rankXp = player thread braxi\_rank::getRankInfoMinXP( rankId );
+    	prestige = 0;
+
+    	// Update player rank information
+    	player.pers["rank"] = rankId;
+    	player.pers["rankxp"] = rankXp;
+    	player.cur_rankNum = rankId;
+
+    	// Update rank stats
+   		player setStat( 251, rankId );
+    	player setStat( 252, rankId );
+   		player maps\mp\gametypes\_persistence::statSet( "rankxp", rankXp );
+    	player maps\mp\gametypes\_persistence::statSet( "lastxp", rankXp );
+
+    	// Apply rank and update rank systems
+    	player setRank( rankId, prestige );
+    	player thread braxi\_rank::updateRank( rankId );
+    	player thread braxi\_rank::updateRankStats( player, rankId );
+		player thread braxi\_rank::updateRankAnnounceHUD();
+    	player thread braxi\_rank::updateAntiHackValues();
+
+    	// Notify player
+    	player iPrintLn( "^3Admin: ^7level set to ^3" + rankId_print );
+		break;
 	}
+}
+
+resetPlayerUnlocks()
+{
+	// Reset weapon
+	self setStat( 981, 0 );
+	self setClientDvar( "drui_weapon", 0 );
+	// Reset character
+	self setStat( 980, 0 );
+	self setClientDvar( "drui_character", 0 );	
+	// Reset spray
+	self setStat( 979, 0 );
+	self setClientDvar( "drui_spray", 0 );
+	// Reset ability
+	self setStat( 982, 0 );
+	self setClientDvar( "drui_ability", 0 );
 }
 
 getPlayer( arg1, pickingType )

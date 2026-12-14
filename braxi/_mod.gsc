@@ -304,7 +304,7 @@ playerConnect() // Called when player is connecting to server
 	level notify( "connected", self );
 
 	self thread cleanUp();
-	self.guid = self getGuid();
+	self.guid = self getPlayerID();
 	self.number = self getEntityNumber();
 	self.statusicon = "hud_status_connecting";
 	self.died = false;
@@ -399,11 +399,11 @@ playerDisconnect() // Called when player disconnect from server
 		self.name = "no name";
 
 	if( level.dvar["show_guids"] )
-		iPrintln( self.name + " ^2[" + getSubStr( self getGuid(), 24, 32 ) + "^2] ^7left the game" );
+		iPrintln( self.name + " ^2[" + getSubStr( self getPlayerID(), 24, 32 ) + "^2] ^7left the game" );
 	else
 		iPrintln( self.name + " ^7left the game" );
 
-	logPrint("Q;" + self getGuid() + ";" + self getEntityNumber() + ";" + self.name + "\n");
+	logPrint("Q;" + self getPlayerID() + ";" + self getEntityNumber() + ";" + self.name + "\n");
 }
 
 
@@ -663,7 +663,6 @@ afterFirstFrame()
 			self.health = self.maxhealth;
 		}
 	}
-
 
 	//self thread makeMeNotSolid();
 	self thread watchItems();
@@ -1015,7 +1014,7 @@ endRound( reasonText, team )
 		if( level.dvar["roundSound"] )
 		{
 			song = (1+randomInt(10));
-			level thread playSoundOnAllPlayers( "end_round_" + song );	
+			level thread playSoundOnAllPlayers( "end_round_" + song );
 			hud = addTextHud( level, 5, 7, 1, "left", "middle", 1.4 );
 			hud setText( "Now playing: ^2" + getDvar( "dr_song_" + song ) );
 			//players[i] setClientDvar( "ui_songname", getDvar( "dr_song_" + song ) );
@@ -2133,7 +2132,7 @@ updateRecord( num, player )
 {
 	level.bestScores[num]["value"] = player.pers[level.bestScores[num]["name"]];
 	level.bestScores[num]["player"] = player.name;
-	level.bestScores[num]["guid"] = player getGuid();
+	level.bestScores[num]["guid"] = player getPlayerID();
 
 	if( level.bestScores[num]["player"] == "" )
 		level.bestScores[num]["player"] = " ";

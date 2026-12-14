@@ -1,0 +1,19 @@
+# Compiled mod files
+*.iwd
+*.ff
+
+# Logs and crash dumps
+*.log
+*.dmp
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.old
+
+# Local player data
+players/
+
+# Private server configuration
+deathrun.cfg
+server.cfg

@@ -16,7 +16,7 @@ echo.
 echo 1. Compile %ESC%[93mIWDs%ESC%[0m
 echo 2. Compile %ESC%[96mMod%ESC%[0m
 echo 3. Compile %ESC%[93mIWDs%ESC%[0m ^& %ESC%[96mMod%ESC%[0m
-echo 4. Move server files to %ESC%[92mCoD4x Server%ESC%[0m
+echo 4. Move server files to %ESC%[92mMDNK Server%ESC%[0m
 echo.
 echo 5. Devmap Mod
 echo 6. Run Server (Local)
@@ -317,7 +317,7 @@ cls
 goto :menu
 
 :move_server_files
-echo Moving necessary files to %ESC%[92mCoD4x Server%ESC%[0m...
+echo Moving necessary files to %ESC%[92mMDNK Server%ESC%[0m...
 timeout /t 2 /nobreak >nul
 
 tasklist /FI "IMAGENAME eq cod4x18_dedrun.exe" | find /I "cod4x18_dedrun.exe" >nul
@@ -334,23 +334,23 @@ set "move_server_files_error=0"
 cd /d "C:\Program Files (x86)\Steam\steamapps\common\Call of Duty 4\Mods\mdnk_dr"
 
 (
-    xcopy deathrun.iwd "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy deathrun.iwd "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy deathrun_sounds.iwd "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy deathrun_sounds.iwd "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy mod.ff "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy mod.ff "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy server.cfg "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy server.cfg "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy deathrun.cfg "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy deathrun.cfg "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy dr_songs.cfg "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy dr_songs.cfg "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy dr_sprays.cfg "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy dr_sprays.cfg "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy cleanup.cfg "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr" /Y
+    xcopy cleanup.cfg "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr" /Y
     if errorlevel 1 set "move_server_files_error=1"
-    xcopy plugins\* "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server\mods\mdnk_dr\plugins" /E /I /Y
+    xcopy plugins\* "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server\mods\mdnk_dr\plugins" /E /I /Y
     if errorlevel 1 set "move_server_files_error=1"
 )
 
@@ -400,7 +400,7 @@ if not errorlevel 1 (
     goto :menu
 )
 
-cd /d "C:\Program Files (x86)\Steam\steamapps\common\cod4x-server"  
+cd /d "C:\Program Files (x86)\Steam\steamapps\common\mdnk_server"  
 start "" cod4x18_dedrun.exe +set dedicated 2 +set developer_script 1 +set logfile 2 +set net_port 28960 +set fs_game "mods\mdnk_dr" +set g_gametype "deathrun" +exec server.cfg +map mp_dr_apocalypse
 
 timeout /t 5 >nul 

@@ -1,4 +1,7 @@
-# DeathRun 1.2 Mod for CoD4
+# In development
+Coming Soon
+
+# Everything below is from Original Source
 
 DeathRun is a multiplayer modification in which a single player (aka. activator) uses various traps and obstacles to eliminate the other team.
 Players on the opposing team (aka. jumpers) have goal to survive and kill the trapmaster.

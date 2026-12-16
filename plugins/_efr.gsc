@@ -31,12 +31,17 @@ init( modVers )
 	addDvar( "pi_efr_vision", "plugin_efr_vision", 1, 0, 1, "int" );
 	addDvar( "pi_efr_rt", "plugin_efr_restarttime", 3, 3, 15, "int" );
 	
-	wait 2;
+	wait 0.5;
 	if( getPlayingPlayers().size > 2 || level.freeRun || !level.dvar["pi_efr"] )
 		return;
 
-	level.freeRun = true;		//Do not count deaths
+	level.freeRun = true;
 	game["state"] = "playing";
+
+	level notify( "round_started", game["roundsplayed"] );
+	level notify( "game started" );
+	game["roundStarted"] = true;
+
 	level notify( "kill logic" );
 	
 	if( isDefined( level.hud_jumpers ) )

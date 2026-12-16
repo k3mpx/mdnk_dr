@@ -65,6 +65,16 @@ onPlayerConnect()
 		player.enableDeathIcons = true;
 		player.classType = undefined;
 		player.selectedClass = false;
+
+		// Endless Freerun
+		player setClientDvar( "waiting_for_players", 0 );
+		player setClientDvar( "enough_players", 0 );	
+		// If Freerun enabled
+		if( level.freeRun )
+		{
+    		player setClientDvar( "waiting_for_players", 1 );
+    		player setClientDvar( "enough_players", 0 );
+		}
 		
 		player thread onMenuResponse();
 	}

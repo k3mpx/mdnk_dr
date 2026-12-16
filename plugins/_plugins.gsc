@@ -50,7 +50,7 @@ main()
 //	LoadPlugin( plugins\vip::init, "Weapon", "BraXi" );
 	LoadPlugin( plugins\antiwallbang::init, "Anti-Wallbang", "Viking" );
 	LoadPlugin( plugins\_nomusic::init, "No Double Music", "BraXi" );
-//	LoadPlugin( plugins\_efr::init, "Unlimit Free Run Rounds", "Rycoon" );
+	// LoadPlugin( plugins\_efr::init, "Unlimit Free Run Rounds", "Rycoon" );
 	LoadPlugin( plugins\qubefix::init, "Qube Fix", "Darmuh" );
 
 	// Map specific plugins, hacks here

@@ -1113,15 +1113,16 @@ gameLogic()
 	level.matchStartText.foreground = false;
 	level.matchStartText.hidewheninmenu = true;
 
-	min = 2;
-	if( level.freeRun )
-		min = 1;
-
-	waitForPlayers( min ); // wait for 2 players to start game
+	if( getPlayingPlayers().size < 2 )
+	{
+    	level.freeRun = true;
+    	thread initEndlessFreeRun();
+    	return;
+	}	
 
 	roundStartTimer();
 	
-	if( !canStartRound( min ) )
+	if( !canStartRound( 2 ) )
 	{
 		thread restartLogic(); // lets start all over again...
 		return;
@@ -1230,6 +1231,68 @@ gameLogic()
 				thread endRound( "Everyone died", "activators" );
 		}
 	}
+}
+
+initEndlessFreeRun()
+{
+	level.freeRun = true;
+	game["state"] = "playing";
+	level notify( "game started" );
+	game["roundStarted"] = true;
+
+	level notify( "kill logic" );
+
+	players = getPlayingPlayers();
+	for( i = 0; i < players.size; i++ )
+	{
+    	players[i] setClientDvar( "enough_players", 0 );
+		players[i] setClientDvar( "waiting_for_players", 1 );
+	}
+	
+	if( isDefined( level.hud_jumpers ) )
+		level.hud_jumpers.alpha = 0;
+	
+	if( isDefined( level.hud_time ) )
+		level.hud_time.alpha = 0;
+	
+	braxi\_mod::RoundStartTimer();
+	players = getAllPlayers();
+	for( i = 0; i < players.size; i++ )
+	{
+		if( players[i] isPlaying() )
+		{
+			players[i] unLink();
+			players[i] enableWeapons();
+		}
+	}
+	
+	visionSetNaked( level.mapName, 2.0 );
+	
+	while( getPlayingPlayers().size < 2 )
+    	wait 0.5;
+
+	players = getPlayingPlayers();
+	for( i = 0; i < players.size; i++ )
+	{
+    	players[i] iPrintLn( "Enough players detected! Starting in 3 seconds..." );
+    	players[i] setClientDvar( "enough_players", 1 );
+		players[i] setClientDvar( "waiting_for_players", 0 );
+	}
+
+	if( isDefined( level.matchStartText ) )
+    	level.matchStartText destroy();
+	
+	wait 3;
+	level.freeRun = false;
+	
+	players = getPlayingPlayers();
+	for( i = 0; i < players.size; i++ )
+	{
+    	players[i] iPrintLn( "Turn off both" );
+    	players[i] setClientDvar( "enough_players", 0 );
+		players[i] setClientDvar( "waiting_for_players", 0 );
+	}
+	map_restart( true );
 }
 
 roundDelay()
@@ -1492,8 +1555,6 @@ roundStartTimer()
 	level.matchStartText destroyElem();
 	level.matchStartTimer destroyElem();
 }
-
-
 
 doHud()
 {

@@ -60,7 +60,7 @@
 
 		itemDef
 		{
-			visible			1
+			visible			0
 			rect			0 200 600 300 CHOICE_HORIZONTAL_ALIGN CHOICE_VERTICAL_ALIGN
 			forecolor		1 1 1 1
 			autowrapped

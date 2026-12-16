@@ -1327,5 +1327,56 @@
 		visible			1
 
 		#include "ui/safearea.menu"
+
+	    // Matty HUD - Endless Free Run
+        itemDef
+		{
+    		name "efr_test_background_pink"
+    		style WINDOW_STYLE_SHADER
+    		rect -78 220 160 2 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
+    		background "white"
+    		forecolor 1 0.361 0.361 1
+            visible 0 //when( ( dvarInt( "waiting_for_players" ) == 1 || dvarInt( "enough_players" ) == 1 ) && ( !inkillcam() && dvarBool( ammoCounterHide ) == 0 && !flashbanged() && !ui_active() && dvarString( "show_hud" ) == "true" && NOT_SPECTATING ) );
+			decoration
+		}
+
+		itemDef
+		{
+    		name 		"efr_test_background_black"
+    		style 		WINDOW_STYLE_SHADER
+    		rect -78 195 160 27 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
+    		background  "dr_button_115"
+    		forecolor 	0.22 1.45 0.58 0.7
+            visible 	when( ( dvarInt( "waiting_for_players" ) == 1 || dvarInt( "enough_players" ) == 1 ) && ( !inkillcam() && dvarBool( ammoCounterHide ) == 0 && !flashbanged() && !ui_active() && dvarString( "show_hud" ) == "true" && NOT_SPECTATING ) );
+			decoration
+		}
+
+        // Waiting for players
+        itemDef
+        {
+            name "efr_waiting_text"
+            rect -150 215 300 20 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
+            text "Waiting for another player..."
+            textfont UI_FONT_NORMAL
+            textscale 0.3
+            textalign ITEM_ALIGN_CENTER
+            forecolor 1 1 1 1
+            visible when( dvarInt( "waiting_for_players" ) == 1 && ( !inkillcam() && dvarBool( ammoCounterHide ) == 0 && !flashbanged() && !ui_active() && dvarString( "show_hud" ) == "true" && NOT_SPECTATING ) );
+			decoration
+        }
+		
+        // Countdown
+        itemDef
+        {
+            name "efr_countdown_text"
+            rect -145 215 300 20 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
+            text "Player found. Starting in 3s"
+            textfont UI_FONT_NORMAL
+            textscale 0.3
+            textalign ITEM_ALIGN_CENTER
+            forecolor 1 1 1 1
+            visible when( dvarInt( "enough_players" ) == 1 && ( !inkillcam() && dvarBool( ammoCounterHide ) == 0 && !flashbanged() && !ui_active() && dvarString( "show_hud" ) == "true" && NOT_SPECTATING ) );
+			decoration
+        }
 	}
 }

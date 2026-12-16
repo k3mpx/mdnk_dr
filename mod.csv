@@ -211,6 +211,10 @@ material,hud_icon_44
 material,hudstopwatch
 material,score_icon
 
+material,mdnk_dr_global
+material,dr_button_115
+material,dr_menu
+
 // Effects
 fx,deathrun/spray0
 fx,deathrun/spray1

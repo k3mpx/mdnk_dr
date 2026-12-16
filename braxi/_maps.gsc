@@ -626,7 +626,7 @@ giveXpIfActivated()
 		self waittill( "trigger", who );
 		if( who.pers["team"] == "axis" )
 		{
-			if( game["state"] != "playing" )
+			if( game["state"] != "playing" && !level.freeRun )
 				return;
 			who braxi\_rank::giveRankXP( "trap_activation" );
 			break;

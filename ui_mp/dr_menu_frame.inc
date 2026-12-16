@@ -1,14 +1,15 @@
-	
+#ifndef DR_MENU_ALIGN
+	#define DR_MENU_ALIGN 0 0 /*HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN*/
+#endif	
 
 		// background
 		itemDef 
 		{
-			rect			80 30 480 420
-			style			WINDOW_STYLE_FILLED
-			border			1
-			bordercolor		.6 .6 .6 .55
-			forecolor		1 1 1 1
-			backcolor		0 0 0 0.7
+			name 			"dr_menu_background"
+			rect			48 45 580 420 DR_MENU_ALIGN
+			style			WINDOW_STYLE_SHADER
+			background  	"dr_menu"
+    		forecolor   	0.22 1.45 0.58 0.7
 			visible			1
 			decoration
 		}
@@ -20,14 +21,14 @@
 			rect			80 30 480 60
 			style			WINDOW_STYLE_SHADER
 			background		"uidr_header"
-			visible			1
+			visible			0
 			decoration
 		}
 
 		// nickname
 		/*itemDef
 		{
-			visible			when( menuisopen( "team_select" ) )
+			visible			0 // when( menuisopen( "team_select" ) )
 			origin			90 80
 			forecolor		1 1 1 1
 			exp				text( dvarString( "name" ) )
@@ -39,7 +40,7 @@
 
 		itemDef
 		{
-			visible			1 //when( !menuisopen( "team_select" ) )
+			visible			0 //when( !menuisopen( "team_select" ) )
 			origin			510 68
 			forecolor		1 1 1 1
 			exp				text( dvarString( "name" ) )
@@ -53,12 +54,23 @@
 		itemDef
 		{
 			visible			1 //when( !menuisopen( "team_select" ) )
-			origin			90 80
-			forecolor		1 1 1 1
+			origin			75 85
+			forecolor		0.22 1.45 0.58 1
 			exp				text( dvarString( "menuName" ) )
 			textfont		UI_FONT_NORMAL
 			textalign		ITEM_ALIGN_LEFT
-			textscale		0.8
+			textscale		0.5
+			decoration
+		}
+		itemDef
+		{
+			visible			when( menuisopen( "team_select" ) )
+			origin			125 85
+			forecolor		1 1 1 1
+			exp 			text( "Deathrun" )
+			textfont		UI_FONT_NORMAL
+			textalign		ITEM_ALIGN_LEFT
+			textscale		0.5
 			decoration
 		}
 
@@ -69,33 +81,20 @@
 			style			WINDOW_STYLE_SHADER
 			exp				material( tablelookup( "mp/rankIconTable.csv", 0, stat(252), stat(2326)+1 ) )
 			//background		"uidr_header"
-			visible			1
+			visible			0
 			decoration
 		}
 
 		// rank name
 		itemDef
 		{
-			visible			1
+			visible			0
 			origin			550 82
 			forecolor		0.95 0.95 0.95 1
 			exp				text( "@"+tablelookup("mp/ranktable.csv",0,stat(252)+1,5) )
 			textfont		UI_FONT_NORMAL
 			textalign		ITEM_ALIGN_RIGHT
 			textscale		0.32
-			decoration
-		}
-
-		// nickname
-		itemDef
-		{
-			visible			1
-			origin			550 445
-			forecolor		1 1 1 1
-			text			"Death Run Mod 1.2 by BraXi"
-			textfont		UI_FONT_NORMAL
-			textalign		ITEM_ALIGN_RIGHT
-			textscale		0.3
 			decoration
 		}
 

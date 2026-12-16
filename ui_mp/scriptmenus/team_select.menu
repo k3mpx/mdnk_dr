@@ -16,7 +16,7 @@
 		
 		onOpen
 		{
-			execNow "set menuName Welcome";
+			execNow "set menuName MdnK";
 			//UPDATE_PERK1;
 		}
 
@@ -42,7 +42,7 @@
 			style			WINDOW_STYLE_SHADER
 			background		"white"
 			forecolor		1 1 1 0.6
-			visible			1
+			visible			0
 			decoration
 		}
 
@@ -53,7 +53,7 @@
 			style			WINDOW_STYLE_SHADER
 			background		"white"
 			forecolor		1 1 1 0.6
-			visible			1
+			visible			0
 			decoration
 		}
 
@@ -66,26 +66,26 @@
 			border			2
 			bordercolor		.4 .4 .4 .8
 			forecolor		1 1 1 1
-			visible			1
+			visible			0
 			decoration
 		}
 
 
-		DR_BUTTON( "0", 100, 110, 180, 20, "@DRM_PLAY", scriptMenuResponse "autoassign";, 1 )
-		DR_BUTTON( "1", 100, 135, 180, 20, "@DRM_SPECTATE", scriptMenuResponse "spectator";, 1 )
+		DR_BUTTON( "0", 58, 120, 150, 30, "PLAY", scriptMenuResponse "autoassign";, 1 )
+		DR_BUTTON( "1", 58, 155, 150, 30, "SPECTATE", scriptMenuResponse "spectator";, 1 )
 
-		DR_BUTTON( "2", 100, 170, 180, 20, "@DRM_CHARACTER", scriptMenuResponse "character_menu";, 1 )
+		DR_BUTTON( "2", 58, 190, 150, 30, "CHARACTER", scriptMenuResponse "character_menu";, 1 )
 		
-		DR_BUTTON( "3", 100, 195, 180, 20, "@DRM_HELP", close self; open dr_help;, 1 )
-		DR_BUTTON( "4", 100, 220, 180, 20, "@DRM_OPTIONS", close self; open dr_options;, 1 )
-		DR_BUTTON( "5", 100, 255, 180, 20, "@MENU_LEAVE_GAME", open popup_endgame;, 1 )
+		DR_BUTTON( "3", 58, 225, 150, 30, "HELP", close self; open dr_help;, 1 )
+		DR_BUTTON( "4", 58, 260, 150, 30, "OPTIONS", close self; open dr_options;, 1 )
+		DR_BUTTON( "5", 58, 295, 150, 30, "LEAVE", open popup_endgame;, 1 )
 
-		DR_BUTTON( "6", 100, 280, 180, 20, "^3VIP", open "vip";, when( dvarInt( "vip" ) == 1 ) )
+		// DR_BUTTON( "6", 100, 280, 180, 20, "^3VIP", open "vip";, when( dvarInt( "vip" ) == 1 ) )
 
 		itemDef
 		{
 			name			"motd"
-			visible			1
+			visible			0
 			rect			80 320 470 140
 			forecolor		1 1 1 1
 			autowrapped

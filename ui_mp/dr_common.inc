@@ -5,9 +5,9 @@
 #define ABILITY_TABLE "mp/abilityTable.csv"
 
 #ifndef DR_BUTTON_FORECOLOR
-	#define DR_BUTTON_FORECOLOR 1 1 1 1
+	#define DR_BUTTON_FORECOLOR 0.4 0.4 0.4 0.4
 	#define DR_BUTTON_BACKCOLOR 0.4 0.4 0.4 0.4
-	#define DR_BUTTON_BACKCOLOR_FOCUSED 0.4 0.4 0.4 0.3
+	#define DR_BUTTON_BACKCOLOR_FOCUSED 1 1 1 0.4
 	#define DR_BUTTON_BORDERCOLOR 0.5 0.5 0.5 0.15
 #endif
 
@@ -26,43 +26,112 @@
 #define DR_BUTTON_EXT( id, x, y, w, h, itemName, itemAction, onItemEnter, onItemExit, visArg ) \
 itemDef \
 { \
-	visible			visArg \
-	name			"button_default"id \
-	rect			x y w h DR_BUTTON_ALIGN \
-	style			WINDOW_STYLE_FILLED \
-	border			1 \
-	bordercolor		DR_BUTTON_BORDERCOLOR \ 
-	backcolor		DR_BUTTON_BACKCOLOR \
-	mouseEnter \
-	{ \
-		setitemcolor "button_default"id backcolor	DR_BUTTON_BACKCOLOR_FOCUSED \
-	} \
-	mouseExit \
-	{ \
-		setitemcolor "button_default"id backcolor	DR_BUTTON_BACKCOLOR \
-	} \
+	name        "button_background"id \
+	style       WINDOW_STYLE_SHADER \
+	rect        x y w h DR_BUTTON_ALIGN \
+	background  "dr_button_115" \
+	forecolor   0.78 0.84 0.92 0.85 \
+	visible     visArg \
+	decoration \
 } \
 itemDef \
 { \
-	style		WINDOW_STYLE_FILLED \
+	name        "button_on"id \
+	style       WINDOW_STYLE_SHADER \
+	rect        x y w h DR_BUTTON_ALIGN \
+	background  "dr_button_115" \
+	forecolor   0.22 1.45 0.58 0.7 \
+	visible     0 \
+	decoration \
+} \
+itemDef \
+{ \
+	name        "button_text"id \
+	style       WINDOW_STYLE_EMPTY \
+	rect        x y w h DR_BUTTON_ALIGN \
+	forecolor   1 1 1 1 \
+	exp         text( itemName ) \
+	textfont    UI_FONT_NORMAL \
+	textstyle   ITEM_TEXTSTYLE_NORMAL \
+	textalign   ITEM_ALIGN_LEFT \
+	textscale   0.25 \
+	textalignx  10 \
+	textaligny  (h-10) \
+	visible     visArg \
+	decoration \
+} \
+itemDef \
+{ \
+	name 		"button_text_on"id \
+	style		WINDOW_STYLE_EMPTY \
 	rect		x y w h DR_BUTTON_ALIGN \
-	forecolor	1 1 1 0.85 \
+	forecolor	0.22 1.45 0.58 1 \
 	exp			text( itemName ) \
-	type		ITEM_TYPE_BUTTON \
+	textfont	UI_FONT_NORMAL \
+	textstyle	ITEM_TEXTSTYLE_SHADOWED \
+	textalign	ITEM_ALIGN_LEFT \
+	textscale	0.3 \
+	textalignx	8 \
+	textaligny	(h-8) \
+	visible		0 \
+} \
+itemDef \
+{ \
+	visible     visArg \
+	name        "button_default"id \
+	rect        x y w h DR_BUTTON_ALIGN \
+	style       WINDOW_STYLE_EMPTY \
+	type        ITEM_TYPE_BUTTON \
+	mouseEnter \
+	{ \
+		play "mouse_over"; \
+		show "button_on"id; \
+	} \
+	mouseExit \
+	{ \
+		hide "button_on"id; \
+	} \
+	action \
+	{ \
+		play "mouse_click"; \
+		itemAction \
+	} \
+}
+
+#define DR_BUTTON2_EXT( id, x, y, w, h, itemName, itemAction, onItemEnter, onItemExit, visArg ) \
+itemDef \
+{ \
+	name 		"button_text" \
+	style		WINDOW_STYLE_EMPTY \
+	rect		x y w h DR_BUTTON_ALIGN \
+	forecolor	1 1 1 1 \
+	exp			text( itemName ) \
 	textfont	UI_FONT_NORMAL \
 	textstyle	ITEM_TEXTSTYLE_SHADOWED \
 	textalign	ITEM_ALIGN_LEFT \
 	textscale	0.4 \
 	textalignx	8 \
-	textaligny	(h-1) \
+	textaligny	(h-3) \
 	visible		1 \
+} \
+itemDef \
+{ \
+	visible			visArg \
+	name			"button_default"id \
+	rect			x y w h DR_BUTTON_ALIGN \
+	style			WINDOW_STYLE_FILLED \
+	type			ITEM_TYPE_BUTTON \	
+	background 		"mdnk_dr_global" \
+	forecolor 		DR_BUTTON_FORECOLOR \
+	backcolor 		DR_BUTTON_BACKCOLOR \
 	mouseEnter \
 	{ \
-		play "mouse_over"; \
+		setitemcolor "button_default"id backcolor	DR_BUTTON_BACKCOLOR_FOCUSED \
 		onItemEnter \
 	} \
 	mouseExit \
 	{ \
+		setitemcolor "button_default"id backcolor	DR_BUTTON_BACKCOLOR \
 		onItemExit \
 	} \
 	action \
@@ -70,56 +139,7 @@ itemDef \
 		play "mouse_click"; \
 		itemAction \
 	} \
-}  
-
-
-#define DR_BUTTON2_EXT( id, x, y, w, h, itemName, itemAction, onItemEnter, onItemExit, visArg ) \
-itemDef \
-{ \
-	visible			visArg \
-	name			"button_default"id \
-	rect			x y w h DR_BUTTON_ALIGN \
-	style			WINDOW_STYLE_FILLED \
-	border			1 \
-	bordercolor		DR_BUTTON_BORDERCOLOR \ 
-	backcolor		DR_BUTTON_BACKCOLOR \
-	mouseEnter \
-	{ \
-		setitemcolor "button_default"id backcolor	DR_BUTTON_BACKCOLOR_FOCUSED \
-	} \
-	mouseExit \
-	{ \
-		setitemcolor "button_default"id backcolor	DR_BUTTON_BACKCOLOR \
-	} \
-} \
-itemDef \
-{ \
-	style		WINDOW_STYLE_FILLED \
-	rect		x y w h DR_BUTTON_ALIGN \
-	forecolor	1 1 1 0.85 \
-	exp			text( itemName ) \
-	type		ITEM_TYPE_BUTTON \
-	textfont	UI_FONT_NORMAL \
-	textstyle	ITEM_TEXTSTYLE_SHADOWED \
-	textalign	ITEM_ALIGN_CENTER \
-	textscale	0.3 \
-	textalignx	0 \
-	textaligny	(h-1) \
-	visible		1 \
-	mouseEnter \
-	{ \
-		play "mouse_over"; \
-		onItemEnter \
-	} \
-	mouseExit \
-	{ \
-		onItemExit \
-	} \
-	action \
-	{ \
-		itemAction \
-	} \
-} 
+}
 
 
 #define DR_WEAPON( y, itemID ) \

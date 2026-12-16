@@ -39,7 +39,7 @@ REFERENCE           SPECTATE_DESC
 LANG_ENGLISH        "Watch others players."
 
 REFERENCE           CHARACTER
-LANG_ENGLISH        "Customize Character"
+LANG_ENGLISH        "Character"
 
 REFERENCE           CHARACTER_DESC
 LANG_ENGLISH        "Select your gaming character and spray logo."

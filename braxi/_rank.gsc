@@ -386,7 +386,7 @@ giveRankXP( type, value )
 		return;
 
 	if( level.freeRun )
-		value = int( value *0.5 ); // play deathrun or gtfo and play cj
+		return;
 
 	self.score += value;
 	self.pers["score"] = self.score;

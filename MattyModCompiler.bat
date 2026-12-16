@@ -379,7 +379,7 @@ goto :menu
 :devmap_mod
 echo Starting %ESC%[93mCall of Duty 4: Modern Warfare%ESC%[0m...
 cd ..\..\
-start "" iw3mp.exe +set fs_game "mods\mdnk_dr" +set developer 2 +set developer_script 1 +set logfile 2 +set g_gametype "deathrun" +devmap mp_dr_apocalypse
+start "" iw3mp.exe +set fs_game "mods\mdnk_dr" +set developer_script 1 +set logfile 2 +set g_gametype "deathrun" +devmap mp_dr_apocalypse
 timeout /t 5 /nobreak >nul 
 echo.
 set /p input=Press %ESC%[96mEnter%ESC%[0m to return to Menu

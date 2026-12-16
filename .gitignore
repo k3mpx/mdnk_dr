@@ -2,6 +2,9 @@
 *.iwd
 *.ff
 
+# Mod.ff cache
+*.cache
+
 # Logs and crash dumps
 *.log
 *.dmp
